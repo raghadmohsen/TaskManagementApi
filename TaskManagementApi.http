@@ -1,0 +1,72 @@
+@TaskManagementApi_HostAddress = https://localhost:7190
+
+GET {{TaskManagementApi_HostAddress}}/api/tasks?isCompleted=true
+
+###
+
+GET {{TaskManagementApi_HostAddress}}/api/tasks
+
+###
+
+POST {{TaskManagementApi_HostAddress}}/api/tasks
+Content-Type: application/json
+
+{
+   "title": "test task",
+    "isCompleted": false,
+    "priority": "High",
+    "categoryId": 1
+}
+
+###
+
+PUT {{TaskManagementApi_HostAddress}}/api/tasks/1
+Content-Type: application/json
+
+{
+    "title": "updated Task 1",
+    "priority": "High",
+    "isCompleted": true,
+    "categoryId": 2,
+    "dueDate": "2026-12-30T10:00:00Z"
+}
+
+###
+
+POST {{TaskManagementApi_HostAddress}}/api/tasks
+Content-Type: application/json
+
+{
+    "title": "test task",
+    "priority": "High",
+    "categoryId": 1,
+    "dueDate": "2026-12-10T10:00:00Z"
+}
+
+###
+
+POST {{TaskManagementApi_HostAddress}}/api/tasks
+Content-Type: application/json
+
+{
+  //TaskItem
+}
+
+###
+
+PUT {{TaskManagementApi_HostAddress}}/api/tasks/{id:int}?id={{id}}
+Content-Type: application/json
+
+{
+  //TaskItem
+}
+
+###
+
+DELETE {{TaskManagementApi_HostAddress}}/api/tasks/1
+
+###
+
+PATCH {{TaskManagementApi_HostAddress}}/api/tasks/3/complete
+
+###
